@@ -1,0 +1,123 @@
+/* Dark theme with a landscape hero, inspired by the reference screenshots */
+:root {
+  color-scheme: dark;
+  --bg: #171721;
+  --surface: #1e1e2a;
+  --control: #363644;
+  --border: #2f2f3d;
+  --text: #ededf3;
+  --muted: #a3a3b3;
+  --accent: #5266eb;
+  --warning: #f2b766;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 14px/1.5 Inter, system-ui, sans-serif;
+}
+
+/* Hero: sky gradient, warm glow and mountain ridges drawn with inline SVG */
+.hero {
+  padding: 16px 24px 140px;
+  text-align: center;
+  background:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'><path fill='%23696775' d='M0 130Q180 50 360 120T720 110T1080 100T1440 80V320H0Z'/><path fill='%23434b57' d='M0 190Q200 110 420 180T820 170T1180 160T1440 170V320H0Z'/><path fill='%23262f33' d='M0 250Q240 180 500 240T960 230T1440 220V320H0Z'/><path fill='%23171721' d='M0 295Q360 255 720 295T1440 285V320H0Z'/></svg>") bottom / 100% 60% no-repeat,
+    radial-gradient(ellipse at 35% 60%, rgba(255, 196, 160, 0.45), transparent 55%),
+    linear-gradient(180deg, #222638, #4b4e64 40%, #a08a8a 70%, #696775);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.logo { width: 20px; height: 20px; border: 2px solid var(--text); border-radius: 50%; box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 5px var(--text); }
+
+h1 { margin: 56px 0 8px; font-size: clamp(30px, 5vw, 46px); font-weight: 400; line-height: 1.15; letter-spacing: -0.02em; }
+.subtitle { margin: 0 0 28px; font-size: 16px; color: #dcdce6; }
+
+/* Glass pill, like the email form in the reference */
+.controls {
+  display: flex;
+  gap: 4px;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 4px;
+  background: rgba(23, 23, 33, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  backdrop-filter: blur(12px);
+}
+
+input, select {
+  min-height: 40px;
+  padding: 0 16px;
+  color: var(--text);
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 16px;
+}
+input { flex: 1; min-width: 0; background: transparent; }
+input::placeholder { color: #c4c4d0; }
+/* Custom chevron, so it keeps a gap from the right edge */
+select {
+  appearance: none;
+  padding-right: 44px;
+  background-color: var(--control);
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23ededf3' stroke-width='1.6'><path d='M1 1.5l5 5 5-5'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  cursor: pointer;
+}
+#sort { background-color: var(--accent); }
+input:focus-visible, select:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 24px 24px 64px; }
+
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.card { background: var(--surface); border-radius: 8px; padding: 20px 24px; }
+.card span { display: block; color: var(--muted); }
+.card strong { font-size: 30px; font-weight: 400; letter-spacing: -0.02em; }
+
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 4px 12px; overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 14px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+tbody tr:last-child td { border-bottom: 0; }
+th { color: var(--muted); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+.number { text-align: right; font-variant-numeric: tabular-nums; }
+
+.needs-reorder { background: rgba(242, 183, 102, 0.08); }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--control); white-space: nowrap; font-size: 12px; }
+.needs-reorder .badge { background: var(--warning); color: var(--bg); font-weight: 600; }
+.discontinued .badge { color: var(--muted); }
+
+.message { text-align: center; color: var(--muted); padding: 40px 0; }
+.message.error { color: #ff8f8f; }
+
+/* Mobile: stacked controls, every row becomes a card */
+@media (max-width: 900px) {
+  .hero { padding: 16px 16px 90px; }
+  h1 { margin-top: 36px; }
+  .controls { flex-direction: column; gap: 6px; border-radius: 20px; padding: 6px; }
+  input { flex: none; width: 100%; }
+  select { width: 100%; }
+  .container { padding-left: 16px; padding-right: 16px; }
+  .panel { background: none; border: 0; padding: 0; }
+  thead { display: none; }
+  table, tbody, tr { display: block; }
+  tr { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 16px; margin-bottom: 12px; }
+  td, tbody tr:last-child td { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border: 0; text-align: right; }
+  td::before { content: attr(data-label); color: var(--muted); text-align: left; }
+  td:first-child { font-weight: 600; font-size: 16px; text-align: left; }
+  td:first-child::before { content: none; }
+  tr.needs-reorder { background: #29252a; border-color: var(--warning); }
+}

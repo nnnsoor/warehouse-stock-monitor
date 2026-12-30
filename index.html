@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warehouse Stock Monitor</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="brand"><span class="logo" aria-hidden="true"></span>Stock Monitor</div>
+    <h1>Warehouse Stock Monitor</h1>
+    <p class="subtitle">See stock levels and spot the products that need reordering.</p>
+
+    <section class="controls">
+      <input id="search" type="search" placeholder="Search by product name" aria-label="Search by product name">
+      <select id="category" aria-label="Filter by category">
+        <option value="">All Categories</option>
+      </select>
+      <select id="sort" aria-label="Sort products">
+        <option value="">Default order</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+        <option value="stock-asc">Stock: low to high</option>
+        <option value="stock-desc">Stock: high to low</option>
+      </select>
+    </section>
+  </header>
+
+  <main class="container">
+    <p id="message" class="message" role="status">Loading products…</p>
+
+    <div id="content" hidden>
+      <section class="summary" aria-live="polite">
+        <div class="card"><span>Total products</span><strong id="total-count"></strong></div>
+        <div class="card"><span>Needs reorder</span><strong id="reorder-count"></strong></div>
+        <div class="card"><span>Total stock value</span><strong id="total-value"></strong></div>
+      </section>
+
+      <div class="panel">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th><th>Category</th><th>Supplier</th>
+              <th class="number">Price</th><th class="number">Stock</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="product-rows"></tbody>
+        </table>
+      </div>
+      <p id="empty" class="message" hidden>No products match your filters.</p>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
